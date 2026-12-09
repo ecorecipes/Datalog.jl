@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: >-
+  If you use Datalog.jl in research or software, please cite it using
+  the metadata below.
+title: "Datalog.jl: A pure-Julia, zero-dependency k-ary stratified semi-naive Datalog engine with provenance explanations"
+type: software
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/ecorecipes/Datalog.jl"
+url: "https://ecorecipes.github.io/Datalog.jl/"
+authors:
+  - family-names: Frost
+    given-names: Simon
+    email: sdwfrost@gmail.com
+abstract: >-
+  A pure-Julia, MIT-licensed, zero-dependency Julia 1.13 package providing a
+  general k-ary stratified semi-naive bottom-up Datalog engine. Supports
+  arbitrarily typed constants (Symbol, String, Int, Float64, Bool), range-restriction
+  safety checks, Tarjan SCC stratification with cycle diagnostics for negation-as-failure,
+  comparison constraints with eager pushdown, lazy incremental per-column hash indexing,
+  conjunctive querying, and minimal-depth derivation provenance trees.
+keywords:
+  - Datalog
+  - logic programming
+  - deductive databases
+  - stratified negation
+  - semi-naive evaluation
+  - provenance
+  - Julia

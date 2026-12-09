@@ -1,0 +1,11 @@
+[deps]
+Datalog = "38468f94-5034-4fbf-8ec1-930d18f18a73"
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+
+[sources]
+Datalog = {path = ".."}
+
+[compat]
+Datalog = "0.1"
+Documenter = "1"
+julia = "1.13"
