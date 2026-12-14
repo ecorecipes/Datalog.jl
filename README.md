@@ -4,9 +4,31 @@
 [![Documentation](https://github.com/ecorecipes/Datalog.jl/actions/workflows/Documentation.yml/badge.svg)](https://ecorecipes.github.io/Datalog.jl/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Pure-Julia, MIT-licensed, zero-dependency Julia 1.13 package providing a general
-**$k$-ary stratified semi-naive Datalog engine** with comparison constraints,
+Datalog is a declarative logic language for deriving new relationships from a set of
+base facts using recursive `if–then` rules (for example, finding every species a predator
+indirectly depends on in a food web). Unlike general-purpose logic languages such as
+Prolog, Datalog evaluation always terminates on finite inputs and computes the complete
+set of logical consequences without backtracking.
+
+`Datalog.jl` is a pure-Julia, MIT-licensed, zero-dependency Julia 1.13 package providing
+a general **$k$-ary stratified semi-naive Datalog engine** with comparison constraints,
 conjunctive querying, and minimal-depth derivation provenance.
+
+## Key Terms
+
+- **Fact** (base / EDB — *extensional database*): a known ground tuple supplied as input,
+  such as `feeds_on(cod, sandeel).`.
+- **Rule** (deriving IDB — *intensional database* facts): an `if–then` clause
+  `head :- body.` stating that the head holds whenever all body conditions hold (for
+  example, `depends_on(X, Z) :- depends_on(X, Y), depends_on(Y, Z).`).
+- **Query**: a pattern or conjunction of atoms asked against the evaluated facts to find
+  all variable bindings that satisfy it, such as `depends_on(orca, X)`.
+- **Negation-as-failure** (`\+ p(...)` or `not p(...)`): succeeds when `p(...)` cannot be
+  derived from the program — treating what is unprovable as absent (closed-world
+  assumption).
+- **Stratum**: an evaluation layer ordered so that any predicate used under negation is
+  computed completely in an earlier stratum before rules that negate it run; a program with
+  no recursion through negation is *stratifiable*.
 
 ## Overview
 
